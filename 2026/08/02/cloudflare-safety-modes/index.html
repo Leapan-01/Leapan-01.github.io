@@ -26,7 +26,7 @@
 <meta property="og:image" content="https://files.seeusercontent.com/2026/08/02/vTn5/1785676912-b41d1f6463e5ffd88bc13.png">
 <meta property="og:image" content="https://files.seeusercontent.com/2026/08/02/H0fc/1785677184-4406b7ef5f62442b814b0.png">
 <meta property="article:published_time" content="2026-08-01T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-08-03T02:43:28.598Z">
+<meta property="article:modified_time" content="2026-12-02T04:59:17.333Z">
 <meta property="article:author" content="Leapan">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://files.seeusercontent.com/2026/08/02/pF1c/1785673492-7989a7e82550a142c4dec.png">
@@ -259,8 +259,7 @@
 <h2 id="实践检验"><a href="#实践检验" class="headerlink" title="实践检验"></a>实践检验</h2><p>为了验证这一点，我分别在开启和关闭相关功能以及清除缓存的情况下，对我的主页进行了多次测试，并重点观察 Network 面板中的 main.js 请求、以及首屏渲染时间。</p>
 <p><a target="_blank" rel="noopener" href="https://sm.ms/ZQd7"><img src="https://files.seeusercontent.com/2026/08/02/vTn5/1785676912-b41d1f6463e5ffd88bc13.png" alt="1785676912-b41d1f6463e5ffd88bc13383e63a5a36.png" /></a><br>此为开启 Bot Management 和 Email Address Obfuscation 的实验组。由此可见，仅仅是加载了一个 main.js 所需的时间就要高达2000ms。</p>
 <p><a target="_blank" rel="noopener" href="https://sm.ms/STNN"><img src="https://files.seeusercontent.com/2026/08/02/H0fc/1785677184-4406b7ef5f62442b814b0.png" alt="1785677184-4406b7ef5f62442b814b07c361fa4d9d.png" /></a><br>此为未开启Bot Management 和 Email Address Obfuscation 的对照组。两个来自 CF 官方提供的js已经消失，而且速度还提升了不少。</p>
-<p>需要先说明一下这次实验设计上的一个局限：为了测试方便，我是把 Bot Management 和 Email Address Obfuscation 同时开关来做对照的，并没有拆开单独测。所以严格来说，我只能确定”两者一起开”比”两者一起关”慢，没法精确说清这 2 秒延迟里各自占多少。回头翻了下 Cloudflare 官方文档，Email Obfuscation 用的解码脚本是以 defer 方式异步加载、不阻塞渲染的，理论上开销很小；真正的大头大概率是 Bot Management 那段持续采集指纹的 main.js。</p>
-<p>综合这几轮测试来看，至少在我自己的测试环境下，开启 Bot Management 之后 main.js 的加载耗时和首屏渲染都明显变慢。考虑到这类挑战机制对大陆网络环境（尤其是移动网络、共享出口 IP 的访客）特别容易误判，我的判断是：对于访客以中国大陆为主的个人博客来说，不假思索地全部开启”安全选项”，大概率是弊大于利的。当然，这个结论目前主要基于我自己这一次的实测，样本量有限、也没有做多次重复取平均，如果你的站点体量更复杂或场景不一样，最好自己在 Dashboard 里做一遍同样的开关对照，别直接照搬我的结论。</p>
+<p>综合这几轮测试来看，至少在我自己的测试环境下，开启 Bot Management 之后 main.js 的加载耗时和首屏渲染都明显变慢。考虑到这类挑战机制对大陆网络环境（尤其是移动网络、共享出口 IP 的访客）特别容易误判，我的判断是：对于访客以中国大陆为主的个人博客来说，不假思索地全部开启”安全选项”，大概率是弊大于利的。当然，这个结论目前主要基于我自己这一次的实测，样本量有限、也没有做多次重复取平均，如果你的站点体量更复杂或场景不一样，最好自己在 Dashboard 里做一遍同样的开关对照。</p>
 <h2 id="优化建议"><a href="#优化建议" class="headerlink" title="优化建议"></a>优化建议</h2><p><strong>优化，并不是统统打开那么简单。</strong></p>
 <p>一般地，针对于普通的博客来说：</p>
 <p><strong>Bot Management</strong>, <strong>Email Address Obfuscation</strong>,和 <strong>Browser Integrity</strong> Check 这三个选项可以放心关闭。</p>
